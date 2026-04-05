@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base resets ──────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #__next {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbars ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: #30363d; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #6e7681; }
+
+.light-mode ::-webkit-scrollbar-thumb      { background: #d0d7de; }
+.light-mode ::-webkit-scrollbar-thumb:hover { background: #8c959f; }
+
+/* ─── Monaco Editor tweaks ─────────────────────────────────────────────────── */
+.monaco-editor .margin { background: inherit !important; }
+.monaco-editor,
+.monaco-editor-background,
+.monaco-editor .inputarea.ime-input {
+  background: inherit !important;
+}
+
+/* ─── History panel ────────────────────────────────────────────────────────── */
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+.animate-slide-in { animation: slideIn 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* ─── SQL panel (slide from left) ─────────────────────────────────────────── */
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+.animate-slide-in-left { animation: slideInLeft 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* ─── Dropdown fade ────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fadeIn 0.14s ease-out; }
+
+/* ─── Range input accent ───────────────────────────────────────────────────── */
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #1f6feb;
+  cursor: pointer;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: #30363d;
+}
+.light-mode input[type='range']::-webkit-slider-runnable-track {
+  background: #d0d7de;
+}
+
+/* ─── Smooth transitions for dark/light ───────────────────────────────────── */
+body, header, aside, footer {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
